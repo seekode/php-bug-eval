@@ -1,6 +1,6 @@
 <div class="task-card <?= $task["status"] === "done" ? "task-done" : "" ?>">
     <div class="task-content">
-        <h3><?= htmlspecialchars($tache["title"]) ?></h3>
+        <h3><?= htmlspecialchars($task["title"]) ?></h3>
         <?php if (!empty($task["description"])): ?>
             <p><?= htmlspecialchars($task["description"]) ?></p>
         <?php endif; ?>

@@ -6,7 +6,7 @@ class Task extends Database
 {
   private ?int $id = null;
   private string $title;
-  private ?string $descripton = null;
+  private ?string $description = null;
   private string $status = "pending";
 
   // Getters
@@ -53,7 +53,7 @@ class Task extends Database
         );
       }
     }
-    $this->descripton = $description;
+    $this->description = $description;
   }
 
   public function setStatus(string $status): void
@@ -72,7 +72,7 @@ class Task extends Database
       "INSERT INTO tasks (title, description, status) VALUES (:title, :description, :status)";
     $stmt = $this->db->prepare($sql);
     $stmt->bindValue(":title", $this->title, \PDO::PARAM_STR);
-    $stmt->bindValue("description", $this->descripton, \PDO::PARAM_STR);
+    $stmt->bindValue("description", $this->description, \PDO::PARAM_STR);
     $stmt->bindValue(":status", $this->status, \PDO::PARAM_STR);
     return $stmt->execute();
   }
@@ -101,7 +101,7 @@ class Task extends Database
     $stmt = $this->db->prepare($sql);
     $stmt->bindValue(":id", $id, \PDO::PARAM_INT);
     $stmt->bindValue(":title", $this->title, \PDO::PARAM_STR);
-    $stmt->bindValue(":description", $this->descripton, \PDO::PARAM_STR);
+    $stmt->bindValue(":description", $this->description, \PDO::PARAM_STR);
     $stmt->bindValue(":status", $this->status, \PDO::PARAM_STR);
     return $stmt->execute();
   }

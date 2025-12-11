@@ -18,7 +18,7 @@
         <a href="/" class="nav-brand">TaskManager</a>
     </nav>
     <main>
-        <?= $contenu ?>
+        <?= $content ?>
     </main>
     <footer>
         <p>&copy; <?= date("Y") ?> - Gestionnaire de Tâches</p>

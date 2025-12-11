@@ -11,7 +11,7 @@ if ($path == "/") {
 
   $controlleur = "controllers/" . $path . "Controler.php";
 
-  if (file_exist($controlleur)) {
+  if (file_exists($controlleur)) {
     require $controlleur;
   } else {
     require "views/404.php";

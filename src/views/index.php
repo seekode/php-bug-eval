@@ -9,7 +9,7 @@
 
     <?php if (!empty($error["action"])): ?>
         <div class="alert alert-error"><?= htmlspecialchars(
-          $error["action"],
+            $error["action"],
         ) ?></div>
     <?php endif; ?>
 
@@ -19,31 +19,22 @@
         <form method="POST" action="/">
             <div class="form-group">
                 <label for="title">Titre *</label>
-                <input
-                    type="text"
-                    id="title"
-                    name="title"
-                    value="<?= htmlspecialchars($_POST["title"] ?? "") ?>"
-                    placeholder="Entrez le titre de la tâche"
-                >
+                <input type="text" id="title" name="title" value="<?= htmlspecialchars($_POST["title"] ?? "") ?>"
+                    placeholder="Entrez le titre de la tâche">
                 <?php if (!empty($error["title"])): ?>
                     <span class="error"><?= htmlspecialchars(
-                      $error["title"],
+                        $error["title"],
                     ) ?></span>
                 <?php endif; ?>
             </div>
 
             <div class="form-group">
                 <label for="description">Description</label>
-                <textarea
-                    id="description"
-                    name="description"
-                    rows="3"
-                    placeholder="Entrez une description (optionnel)"
-                ><?= htmlspecialchars($_POST["description"] ?? "") ?></textarea>
+                <textarea id="description" name="description" rows="3"
+                    placeholder="Entrez une description (optionnel)"><?= htmlspecialchars($_POST["description"] ?? "") ?></textarea>
                 <?php if (!empty($error["description"])): ?>
                     <span class="error"><?= htmlspecialchars(
-                      $error["description"],
+                        $error["description"],
                     ) ?></span>
                 <?php endif; ?>
             </div>
@@ -54,7 +45,7 @@
 
     <!-- Liste des tâches -->
     <div class="tasks-list">
-        <h2>Mes tâches (<?= count($task) ?>)</h2>
+        <h2>Mes tâches (<?= count($tasks) ?>)</h2>
 
         <?php if (empty($tasks)): ?>
             <p class="no-tasks">Aucune tâche pour le moment. Ajoutez-en une !</p>
@@ -69,9 +60,9 @@
 <?php
 $content = ob_get_clean();
 render("default", true, [
-  "title" => $title,
-  "css" => $css,
-  "content" => $content,
+    "title" => $title,
+    "css" => $css,
+    "content" => $content,
 ]);
 
 ?>

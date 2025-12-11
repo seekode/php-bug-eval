@@ -8,6 +8,7 @@ class Task extends Database
   private string $title;
   private ?string $descripton = null;
   private string $status = "pending";
+  private $description = "";
 
   // Getters
   public function getId(): ?int

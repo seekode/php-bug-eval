@@ -9,8 +9,8 @@
         <link rel="stylesheet" href="/assets/css/<?= $css ?>.css">
     <?php endif; ?>
     <title><?= isset($title)
-      ? $title . " - "
-      : "" ?>Gestionnaire de Tâches</title>
+        ? $title . " - "
+        : "" ?>Gestionnaire de Tâches</title>
 </head>
 
 <body>
@@ -18,7 +18,7 @@
         <a href="/" class="nav-brand">TaskManager</a>
     </nav>
     <main>
-        <?= $contenu ?>
+        <?= $content ?>
     </main>
     <footer>
         <p>&copy; <?= date("Y") ?> - Gestionnaire de Tâches</p>

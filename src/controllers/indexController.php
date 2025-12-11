@@ -38,7 +38,7 @@ if (!empty($_POST)) {
   if (empty($error)) {
     try {
       $task->create();
-      $succes = "Tâche ajoutée avec succès !";
+      $success = "Tâche ajoutée avec succès !";
       $_POST = [];
     } catch (\Exception $e) {
       $error["db"] = "Erreur lors de l'ajout de la tâche";

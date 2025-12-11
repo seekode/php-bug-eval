@@ -7,9 +7,9 @@ function redirectTo($path)
 
 function render($path, $template = false, $data = [])
 {
-  exract($data);
+  extract($data);
   if ($template) {
-    require "templates/$template.php";
+    require "templates/$path.php";
   } else {
     require "views/$path.php";
   }

@@ -54,8 +54,10 @@
 
     <!-- Liste des tâches -->
     <div class="tasks-list">
-        <h2>Mes tâches (<?= count($task) ?>)</h2>
-
+        
+        <h2>Mes tâches (<?= count($tasks) ?>)</h2>
+        <!-- ancienne ligne -->
+         <!-- $task -->
         <?php if (empty($tasks)): ?>
             <p class="no-tasks">Aucune tâche pour le moment. Ajoutez-en une !</p>
         <?php else: ?>
@@ -69,8 +71,8 @@
 <?php
 $content = ob_get_clean();
 render("default", true, [
-  "title" => $title,
-  "css" => $css,
+  "title" => 'index',
+  "css" => 'index',
   "content" => $content,
 ]);
 

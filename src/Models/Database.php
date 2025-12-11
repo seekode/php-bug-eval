@@ -17,7 +17,7 @@ class Database
         "user",
         "password",
       );
-    } catch (Exeption $e) {
+    } catch (Exception $e) {
       die("Erreur : " . $e->getMessage());
     }
   }

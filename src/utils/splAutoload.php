@@ -2,5 +2,5 @@
 spl_autoload_register(function ($class) {
   $class = str_replace("\\", "/", $class);
 
-  require "$clas.php";
+  require "$class.php";
 });

@@ -54,7 +54,7 @@
 
     <!-- Liste des tâches -->
     <div class="tasks-list">
-        <h2>Mes tâches (<?= count($task) ?>)</h2>
+        <h2>Mes tâches (<?= count($tasks) ?>)</h2>
 
         <?php if (empty($tasks)): ?>
             <p class="no-tasks">Aucune tâche pour le moment. Ajoutez-en une !</p>

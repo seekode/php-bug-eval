@@ -6,7 +6,9 @@ class Task extends Database
 {
   private ?int $id = null;
   private string $title;
-  private ?string $descripton = null;
+  // ancienne ligne :
+  // private ?string $description = null;
+  private ?string $description = null;
   private string $status = "pending";
 
   // Getters
@@ -53,7 +55,7 @@ class Task extends Database
         );
       }
     }
-    $this->descripton = $description;
+    $this->description = $description;
   }
 
   public function setStatus(string $status): void
@@ -69,24 +71,26 @@ class Task extends Database
   public function create(): bool
   {
     $sql =
-      "INSERT INTO tasks (title, description, status) VALUES (:title, :description, :status)";
+      "INSERT INTO `tasks` (`title`, `description`, `status`) VALUES (:title, :description, :status)";
     $stmt = $this->db->prepare($sql);
     $stmt->bindValue(":title", $this->title, \PDO::PARAM_STR);
-    $stmt->bindValue("description", $this->descripton, \PDO::PARAM_STR);
+    // ancienne ligne :
+    // $stmt->bindValue("description", $this->descripton, \PDO::PARAM_STR);
+    $stmt->bindValue("description", $this->description, \PDO::PARAM_STR);
     $stmt->bindValue(":status", $this->status, \PDO::PARAM_STR);
     return $stmt->execute();
   }
 
   public function getAll(): array
   {
-    $sql = "SELECT * FROM tasks ORDER BY created_at DESC";
+    $sql = "SELECT * FROM `tasks` ORDER BY `created_at` DESC";
     $stmt = $this->db->query($sql);
     return $stmt->fetchAll(\PDO::FETCH_ASSOC);
   }
 
   public function getById(int $id): ?array
   {
-    $sql = "SELECT * FROM tasks WHERE id = :id";
+    $sql = "SELECT * FROM `tasks` WHERE `id` = :id";
     $stmt = $this->db->prepare($sql);
     $stmt->bindValue(":id", $id, \PDO::PARAM_INT);
     $stmt->execute();
@@ -97,18 +101,21 @@ class Task extends Database
   public function update(int $id): bool
   {
     $sql =
-      "UPDATE tasks SET title = :title, description = :description, status = :status WHERE id = :id";
+      "UPDATE `tasks` SET `title` = :title, `description` = :description, `status` = :status WHERE `id` = :id";
     $stmt = $this->db->prepare($sql);
     $stmt->bindValue(":id", $id, \PDO::PARAM_INT);
     $stmt->bindValue(":title", $this->title, \PDO::PARAM_STR);
-    $stmt->bindValue(":description", $this->descripton, \PDO::PARAM_STR);
+    // ancienne ligne :
+    // $stmt->bindValue(":description", $this->descripton, \PDO::PARAM_STR);
+
+    $stmt->bindValue(":description", $this->description, \PDO::PARAM_STR);
     $stmt->bindValue(":status", $this->status, \PDO::PARAM_STR);
     return $stmt->execute();
   }
 
   public function delete(int $id): bool
   {
-    $sql = "DELETE FROM tasks WHERE id = :id";
+    $sql = "DELETE FROM `tasks` WHERE `id` = :id";
     $stmt = $this->db->prepare($sql);
     $stmt->bindValue(":id", $id, \PDO::PARAM_INT);
     return $stmt->execute();

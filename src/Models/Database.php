@@ -13,7 +13,7 @@ class Database
   {
     try {
       $this->db = new PDO(
-        "mysql:host=mysql-con;dbname=database;charset=utf8",
+        "mysql:host=mysql-con-2;dbname=database;charset=utf8",
         "user",
         "password",
       );

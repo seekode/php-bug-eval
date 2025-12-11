@@ -5,15 +5,15 @@ require "utils/splAutoload.php";
 $path = $_SERVER["REDIRECT_URL"];
 
 if ($path == "/") {
-  require "controllers/indexController.php";
+	require "controllers/indexController.php";
 } else {
-  $path = explode("/", $path)[1];
+	$path = explode("/", $path)[1];
 
-  $controlleur = "controllers/" . $path . "Controler.php";
+	$controlleur = "controllers/" . $path . "Controler.php";
 
-  if (file_exist($controlleur)) {
-    require $controlleur;
-  } else {
-    require "views/404.php";
-  }
+	if (file_exists($controlleur)) {
+		require $controlleur;
+	} else {
+		require "views/404.php";
+	}
 }
